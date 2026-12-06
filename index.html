@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -164,6 +163,21 @@
         .contact a {
             color: #00ff88;
             text-decoration: none;
+        }
+
+        /* Send Email Button FIX */
+
+        .contact .btn {
+            color: #000000;
+            background: #00ff88;
+            font-weight: bold;
+            padding: 12px 25px;
+            display: inline-block;
+        }
+
+        .contact .btn:hover {
+            background: white;
+            color: black;
         }
 
         /* Footer */
@@ -421,7 +435,8 @@
 
         });
 
- // Automatic Copyright Year
+
+        // Automatic Copyright Year
 
         document.getElementById("year").textContent =
             new Date().getFullYear();
