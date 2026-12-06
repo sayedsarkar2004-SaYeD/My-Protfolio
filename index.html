@@ -49,6 +49,17 @@
             color: #00ff88;
         }
 
+        .menu-btn {
+            display: none;
+            background: none;
+            border: 1px solid #00ff88;
+            color: #00ff88;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
         section {
             padding: 80px 10%;
             text-align: center;
@@ -144,15 +155,25 @@
         @media (max-width: 768px) {
 
             header {
-                flex-direction: column;
+                flex-direction: row;
+                flex-wrap: wrap;
                 gap: 15px;
             }
 
+            .menu-btn {
+                display: block;
+            }
+
             nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            nav.active {
                 display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 12px;
             }
 
             nav a {
@@ -180,7 +201,13 @@
 
         <h2>My Portfolio</h2>
 
-        <nav>
+        <button class="menu-btn" id="menuBtn"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <nav id="navbar">
             <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
@@ -265,7 +292,7 @@
             <h3>Portfolio Website</h3>
 
             <p>
-                My personal website using HTML and CSS.
+                My personal website using HTML, CSS and JavaScript.
             </p>
 
         </div>
@@ -299,7 +326,8 @@
         <p>
             GitHub:
             <a href="https://github.com/sayedsarkar2004-SaYeD"
-               target="_blank">
+               target="_blank"
+               rel="noopener noreferrer">
                 Visit My GitHub
             </a>
         </p>
@@ -316,10 +344,60 @@
     <footer>
 
         <p>
-            Copyright © 2026 Mohammad Sayed Sarkar
+            Copyright © <span id="year"></span>
+            Mohammad Sayed Sarkar
         </p>
 
     </footer>
+
+
+    <!-- JavaScript Section -->
+
+    <script>
+
+        // Mobile Menu Toggle
+
+        const menuBtn = document.getElementById("menuBtn");
+        const navbar = document.getElementById("navbar");
+
+        menuBtn.addEventListener("click", function() {
+
+            navbar.classList.toggle("active");
+
+            const isOpen = navbar.classList.contains("active");
+
+            menuBtn.setAttribute("aria-expanded", isOpen);
+
+            menuBtn.innerHTML = isOpen ? "✕" : "☰";
+
+        });
+
+
+        // Close Menu After Clicking a Link
+
+        const navLinks = document.querySelectorAll("#navbar a");
+
+        navLinks.forEach(function(link) {
+
+            link.addEventListener("click", function() {
+
+                navbar.classList.remove("active");
+
+                menuBtn.setAttribute("aria-expanded", "false");
+
+                menuBtn.innerHTML = "☰";
+
+            });
+
+        });
+
+
+        // Automatic Copyright Year
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
 
 </body>
 
